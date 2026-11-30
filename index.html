@@ -1,0 +1,353 @@
+                      <!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07090f" />
+  <meta name="description" content="车联天下 Autolink：无 App 生成式智能座舱交互原型" />
+  <title>车联天下 Autolink｜AI Agent 生成式智能座舱</title>
+  <link rel="icon" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=20260717-dialogs2" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="app" id="app">
+    <header class="topbar glass">
+      <div class="brand">
+        <div>
+          <div class="brand-title">车联天下 <span>Autolink</span></div>
+          <div class="brand-subtitle">AI Agent 生成式智能座舱原型</div>
+        </div>
+      </div>
+
+      <div class="vehicle-cluster" aria-label="车辆状态">
+        <div class="cluster-item clock-item">
+          <span id="clock">17:32</span>
+          <small>7月15日 周三</small>
+        </div>
+        <div class="cluster-divider"></div>
+        <div class="cluster-item">
+          <span id="speedValue">0</span>
+          <small>km/h</small>
+        </div>
+        <div class="cluster-item">
+          <span id="batteryValue">31%</span>
+          <small>预计续航 126 km</small>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-button" id="privacyButton" type="button" aria-pressed="false" title="隐私模式">
+          <span class="icon">◌</span>
+          <span>隐私</span>
+        </button>
+        <button class="icon-button" id="settingsButton" type="button" title="模型设置">
+          <span class="icon">⌘</span>
+          <span>设置</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="cockpit">
+      <section class="stage glass" aria-label="实时任务地图">
+        <div class="stage-head">
+          <div>
+            <div class="section-kicker">LIVE JOURNEY</div>
+            <h1 id="headline">今晚回家计划</h1>
+            <p id="subheadline">接小雨 · 顺路取晚餐 · 安全回家</p>
+          </div>
+          <div class="agent-status" id="agentStatus">
+            <span class="status-dot"></span>
+            <div>
+              <strong id="providerLabel">Autolink 本地 Agent</strong>
+              <small id="modelLabel">无需密钥，可完整演示</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="map" id="mapArea">
+          <svg class="map-svg" viewBox="0 0 1080 620" role="img" aria-label="返程路线示意图">
+            <defs>
+              <linearGradient id="routeGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#75f6cc" />
+                <stop offset="0.55" stop-color="#69a8ff" />
+                <stop offset="1" stop-color="#b47cff" />
+              </linearGradient>
+              <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#83ffe0" stop-opacity=".26" />
+                <stop offset="1" stop-color="#83ffe0" stop-opacity="0" />
+              </radialGradient>
+              <filter id="routeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="7" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+                <path d="M 42 0 L 0 0 0 42" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="1" />
+              </pattern>
+            </defs>
+
+            <rect width="1080" height="620" fill="url(#grid)" />
+            <ellipse cx="620" cy="276" rx="330" ry="220" fill="url(#mapGlow)" />
+
+            <g class="city-blocks" opacity=".72">
+              <rect x="44" y="52" width="160" height="76" rx="20" />
+              <rect x="254" y="40" width="188" height="105" rx="24" />
+              <rect x="490" y="56" width="148" height="68" rx="18" />
+              <rect x="738" y="38" width="252" height="92" rx="24" />
+              <rect x="54" y="220" width="226" height="92" rx="24" />
+              <rect x="356" y="190" width="182" height="118" rx="24" />
+              <rect x="692" y="184" width="304" height="92" rx="24" />
+              <rect x="44" y="414" width="210" height="132" rx="28" />
+              <rect x="336" y="400" width="184" height="114" rx="22" />
+              <rect x="620" y="384" width="164" height="140" rx="24" />
+              <rect x="848" y="380" width="168" height="132" rx="24" />
+            </g>
+
+            <g class="roads">
+              <path d="M-40 170 C220 138 368 214 558 158 S860 96 1120 174" />
+              <path d="M-30 360 C190 292 356 410 570 340 S848 290 1110 354" />
+              <path d="M184 -40 C228 142 154 264 252 422 S300 580 274 680" />
+              <path d="M604 -30 C550 154 686 238 620 420 S570 560 604 680" />
+              <path d="M924 -30 C864 150 956 260 888 420 S862 550 900 680" />
+            </g>
+
+            <path id="routePath" class="route-shadow" d="M160 480 C238 394 302 346 390 320 S520 264 618 218 S750 176 850 208 S922 272 926 332" />
+            <path class="route-main" d="M160 480 C238 394 302 346 390 320 S520 264 618 218 S750 176 850 208 S922 272 926 332" />
+
+            <g class="place-node company" transform="translate(160 480)">
+              <circle r="23" /><text y="6">司</text>
+              <foreignObject x="-40" y="31" width="80" height="28"><div class="node-label">公司</div></foreignObject>
+            </g>
+            <g class="place-node school" transform="translate(618 218)">
+              <circle r="23" /><text y="6">校</text>
+              <foreignObject x="-52" y="31" width="104" height="28"><div class="node-label">小雨学校</div></foreignObject>
+            </g>
+            <g class="place-node restaurant" transform="translate(850 208)">
+              <circle r="23" /><text y="6">餐</text>
+              <foreignObject x="-48" y="31" width="96" height="28"><div class="node-label">顺路餐厅</div></foreignObject>
+            </g>
+            <g class="place-node home" transform="translate(926 332)">
+              <circle r="23" /><text y="6">家</text>
+              <foreignObject x="-40" y="31" width="80" height="28"><div class="node-label">家</div></foreignObject>
+            </g>
+
+            <g id="carMarker" class="car" transform="translate(160 480)">
+              <circle class="car-ring" r="27" />
+              <circle class="car-body" r="16" />
+              <path d="M-7 -2 L0 -10 L7 -2 L7 7 L-7 7 Z" />
+            </g>
+          </svg>
+
+          <div class="map-gradient"></div>
+
+          <div class="navigation-card" id="navigationCard">
+            <div class="turn-icon" id="turnIcon">↗</div>
+            <div class="nav-copy">
+              <small id="navEyebrow">下一步 · 3.2 km</small>
+              <strong id="navTitle">前往小雨学校</strong>
+              <span id="navSubtitle">预计 18:12 到达，提前 8 分钟</span>
+            </div>
+          </div>
+
+          <div class="trip-badge" id="tripBadge">
+            <span class="trip-dot"></span>
+            <span id="tripBadgeText">时间充足</span>
+          </div>
+
+          <div class="voice-visual" id="voiceVisual" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="adaptive-task-layer" id="adaptiveTaskLayer" aria-live="polite">
+            <article class="background-task-card" id="backgroundTaskCard" aria-hidden="true">
+              <div class="album-art" aria-hidden="true">
+                <span class="album-disc"></span>
+                <span class="album-center" id="albumCenter">A</span>
+              </div>
+              <div class="background-task-copy">
+                <div class="task-card-kicker"><span class="playing-dot"></span> 后台持续任务</div>
+                <div class="music-row">
+                  <strong id="musicTitle">正在播放 · City Lights</strong>
+                  <span id="musicArtist">Autolink 驾驶歌单</span>
+                  <div class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <button class="task-card-action" id="prevMusicButton" type="button" aria-label="上一首">⏮</button>
+                  <button class="task-card-action" id="nextMusicButton" type="button" aria-label="下一首">⏭</button>
+                  <button class="task-card-action" id="stopMusicButton" type="button" aria-label="停止播放">■</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="quick-task-card" id="quickTaskCard" role="status" aria-hidden="true">
+              <div class="quick-check" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M18 33.5 27.5 43 47 22" /></svg>
+              </div>
+              <div class="quick-task-copy">
+                <div class="task-card-kicker">临时车控 · 已完成</div>
+                <h3>已调节至 <strong id="temperatureValue">22°C</strong></h3>
+                <p>空调正在自动保持舒适温度</p>
+              </div>
+              <div class="quick-task-progress" aria-hidden="true"><span></span></div>
+            </article>
+          </div>
+
+          <button class="task-workbench-toggle" id="taskWorkbenchToggle" type="button" aria-expanded="false" aria-controls="taskWorkbench">
+            <span class="task-workbench-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span><small>AGENT PROCESS</small><strong>查看任务流</strong></span>
+            <b id="taskWorkbenchCount">0</b>
+          </button>
+        </div>
+
+        <div class="command-dock">
+          <div class="input-wrap">
+            <button class="mic-button" id="micButton" type="button" title="语音输入">
+              <span>●</span>
+            </button>
+            <input id="goalInput" autocomplete="off" placeholder="说出目的地或任务，例如：我想去奶茶店喝杯奶茶" aria-label="输入出行目标" />
+            <button class="send-button" id="sendButton" type="button">生成任务流 <span>→</span></button>
+          </div>
+          <div class="suggestions" aria-label="示例指令">
+            <button type="button" data-prompt="播放轻松一点的音乐">播放音乐</button>
+            <button type="button" data-prompt="把温度调到22度">温度 22°C</button>
+            <button type="button" data-prompt="调整出发时间">调整时间</button>
+            <button type="button" data-prompt="通知家人我预计18:12到学校">发送消息</button>
+            <button type="button" data-prompt="确认支付68元晚餐订单">停车支付</button>
+            <button type="button" data-prompt="明早去机场出差，帮我安排路上所有事">机场出差</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mission glass" id="taskWorkbench" aria-label="Agent 任务流补充栏" aria-hidden="true">
+        <div class="mission-head">
+          <div>
+            <div class="section-kicker">AGENT PROCESS</div>
+            <h2>Agent 任务流</h2>
+          </div>
+          <div class="mission-head-actions">
+            <button id="traceButton" class="text-button" type="button">查看轨迹</button>
+            <button id="closeTaskWorkbench" class="mission-close" type="button" aria-label="收起 Agent 任务流">×</button>
+          </div>
+        </div>
+
+        <div class="assistant-card" id="assistantCard">
+          <div class="assistant-avatar"><span>F</span></div>
+          <div>
+            <small>Autolink Agent</small>
+            <p id="assistantMessage">我已把导航、到校时间、取餐和车辆电量组织成一条可执行任务流。</p>
+          </div>
+        </div>
+
+        <div class="constraint-row" id="constraintRow">
+          <span>18:20 前到校</span>
+          <span>绕行 ≤ 5 分钟</span>
+          <span>支付需确认</span>
+        </div>
+
+        <div class="risk-card risk-low" id="riskCard">
+          <div class="risk-icon">✓</div>
+          <div>
+            <small id="riskLabel">安全等级 · 低</small>
+            <strong id="riskReason">当前处于停车状态，计划可完整确认</strong>
+          </div>
+        </div>
+
+        <div class="task-title-row">
+          <span>实时任务流</span>
+          <small id="taskProgress">1 / 5 进行中</small>
+        </div>
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+
+        <div class="action-zone">
+          <button id="primaryAction" class="primary-action" type="button">
+            <span id="primaryActionText">按此计划出发</span><span>→</span>
+          </button>
+          <button id="secondaryAction" class="secondary-action" type="button">调整计划</button>
+        </div>
+      </aside>
+    </main>
+
+    <section class="demo-bar glass" aria-label="演示控制台">
+      <div class="demo-label">
+        <span>DEMO FLOW</span>
+        <strong>比赛演示控制台</strong>
+      </div>
+      <div class="demo-steps" id="demoSteps">
+        <button class="demo-step active" data-scene="standby" type="button"><b>01</b><span>待机</span></button>
+        <button class="demo-step" data-scene="music" type="button"><b>02</b><span>播放音乐</span></button>
+        <button class="demo-step success" data-scene="temperature" type="button"><b>03</b><span>调节温度</span></button>
+        <button class="demo-step" data-scene="plan" type="button"><b>04</b><span>生成计划</span></button>
+        <button class="demo-step alert" data-scene="departure" type="button"><b>05</b><span>调整时间</span></button>
+        <button class="demo-step alert" data-scene="incident" type="button"><b>06</b><span>突发拥堵</span></button>
+        <button class="demo-step alert" data-scene="notify" type="button"><b>07</b><span>发送消息</span></button>
+        <button class="demo-step alert" data-scene="payment" type="button"><b>08</b><span>停车支付</span></button>
+      </div>
+      <button class="reset-button" id="resetButton" type="button">重置</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-x" data-modal-close type="button" aria-label="关闭">×</button>
+      <div class="modal-icon" id="modalIcon">✓</div>
+      <small id="modalKicker">需要确认</small>
+      <h3 id="modalTitle">确认操作</h3>
+      <p id="modalText">请确认是否继续。</p>
+      <div class="modal-actions">
+        <button class="modal-cancel" id="modalCancel" type="button">取消</button>
+        <button class="modal-confirm" id="modalConfirm" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <div><small>MODEL SETTINGS</small><h3>Agent 模型设置</h3></div>
+        <button data-drawer-close type="button">×</button>
+      </div>
+      <div class="setting-card">
+        <label for="apiKeyInput">OpenRouter API Key</label>
+        <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-or-v1-...（仅保存在当前浏览器会话）" />
+        <p>填写后调用 <code>openrouter/free</code>。不填写时自动使用内置离线 Agent，所有演示仍可运行。</p>
+      </div>
+      <div class="setting-card">
+        <label>当前模型</label>
+        <div class="model-option selected">
+          <span class="model-logo">OR</span>
+          <div><strong>OpenRouter Free Router</strong><small>自动选择当前可用的免费模型</small></div>
+          <span class="check">✓</span>
+        </div>
+        <div class="model-option">
+          <span class="model-logo local">HF</span>
+          <div><strong>Autolink Rule Agent</strong><small>无网络兜底，演示稳定</small></div>
+          <span class="check muted">AUTO</span>
+        </div>
+      </div>
+      <button class="save-settings" id="saveSettings" type="button">保存并测试连接</button>
+      <div class="connection-result" id="connectionResult">当前使用 Autolink 本地 Agent。</div>
+    </aside>
+  </div>
+
+  <div class="drawer" id="traceDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-trace-close></div>
+    <aside class="drawer-panel trace-panel">
+      <div class="drawer-head">
+        <div><small>AGENT TRACE</small><h3>决策与工具调用</h3></div>
+        <button data-trace-close type="button">×</button>
+      </div>
+      <div class="trace-summary">
+        <span class="trace-provider" id="traceProvider">LOCAL</span>
+        <div><strong id="traceModel">Autolink Rule Agent</strong><small>模型输出经过安全规则层校验</small></div>
+      </div>
+      <div class="trace-list" id="traceList"></div>
+    </aside>
+  </div>
+
+  <script src="app.js?v=20260717-dialogs2"></script>
+</body>
+</html>
